@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5982DZUBFJ.com.jlee.BookALesson"],
+        "components": [
+          {
+            "/": "/lessonappinstall/*"
+          },
+          {
+            "/": "/lessonappinstall/"
+          }
+        ]
+      }
+    ]
+  }
+}

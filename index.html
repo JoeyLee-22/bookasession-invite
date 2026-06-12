@@ -1,20 +1,56 @@
-html<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BookaSession</title>
+    <!-- Safari smart banner: shows an "Open/Download" banner for the app -->
+    <meta name="apple-itunes-app" content="app-id=6776102950">
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        margin: 0;
+        padding: 24px;
+        text-align: center;
+        color: #1c1c1e;
+      }
+      h1 { font-size: 1.4rem; margin-bottom: 8px; }
+      p  { color: #6e6e73; margin-top: 0; }
+      a.store-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 28px;
+        background: #007aff;
+        color: #fff;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
     <script>
+      var APP_STORE_URL = 'https://apps.apple.com/app/id6776102950';
       var hostUID = new URLSearchParams(window.location.search).get('hostUID') || '';
-      // Try to open the app via custom scheme
+
+      // Try to open the app via its custom scheme
       window.location = 'bookasession://invite?hostUID=' + hostUID;
-      //window.location = 'BookaSession://'
-      // After a short delay, if the app didn't open, redirect to App Store
-      // setTimeout(function() {
-      //   window.location = 'https://apps.apple.com/app/id5F83KRY2FH';
-      // }, 1500);
+
+      // If the app didn't open after a short delay, fall back to the App Store.
+      // document.hidden guards against redirecting after the app DID open
+      // (this page gets backgrounded, so the timer must not hijack the return visit).
+      setTimeout(function () {
+        if (document.hidden || document.webkitHidden) { return; }
+        window.location = APP_STORE_URL;
+      }, 1600);
     </script>
   </head>
   <body>
-    <p>Opening BookaSession…</p>
+    <h1>Opening BookaSession&hellip;</h1>
+    <p>If nothing happens, the app isn&rsquo;t installed yet.</p>
+    <a class="store-button" href="https://apps.apple.com/app/id6776102950">Get it on the App&nbsp;Store</a>
   </body>
 </html>
