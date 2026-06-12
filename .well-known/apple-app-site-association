@@ -5,10 +5,10 @@
         "appIDs": ["5982DZUBFJ.com.jlee.BookALesson"],
         "components": [
           {
-            "/": "/lessonappinstall/*"
+            "/": "/bookasession-invite/*"
           },
           {
-            "/": "/lessonappinstall/"
+            "/": "/bookasession-invite/"
           }
         ]
       }
